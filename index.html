@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IonPure Tech — Tuproq va Suvni Ion Boshqaruvli Aniq Tozalash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #06131a;
+            --bg-card: rgba(12, 31, 41, 0.75);
+            --bg-card-hover: rgba(18, 45, 58, 0.9);
+            --primary: #00e5ff;
+            --primary-glow: rgba(0, 229, 255, 0.35);
+            --secondary: #10b981;
+            --accent-amber: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #f0f9ff;
+            --text-muted: #94a3b8;
+            --border-glass: rgba(0, 229, 255, 0.18);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Jonli fon animatsiyasi */
+        #ion-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigatsiya */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(6, 19, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand span {
+            color: var(--primary);
+        }
+
+        .logo-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--primary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Bo'limi */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 7rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--border-glass);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 30%, #00e5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.2rem;
+            max-width: 600px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0284c7);
+            color: #041016;
+            box-shadow: 0 0 25px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* Hero Vizual Kartochka */
+        .hero-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .ion-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .ion-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(6, 19, 26, 0.7);
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .ion-tag {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 8px;
+            background: rgba(0, 229, 255, 0.15);
+            color: var(--primary);
+        }
+
+        .ion-tag.green {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--secondary);
+        }
+
+        .ion-tag.amber {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+        }
+
+        /* Umumiy bo'limlar */
+        section {
+            padding: 5.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Muammolar Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(0, 229, 255, 0.12);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Mexanizm Bosqichlari */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 1.8rem;
+            position: relative;
+        }
+
+        .step-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: rgba(0, 229, 255, 0.25);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Interaktiv Simulyator */
+        .simulator-box {
+            background: linear-gradient(145deg, rgba(12, 31, 41, 0.9), rgba(6, 19, 26, 0.95));
+            border: 1px solid var(--primary);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 0 40px rgba(0, 229, 255, 0.12);
+        }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 10px;
+            background: #06131a;
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        input[type="range"] {
+            padding: 0;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .result-panel {
+            background: rgba(6, 19, 26, 0.85);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 1.8rem;
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 16px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0.8rem 0 1.4rem;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 85%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: width 0.5s ease;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.95rem;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        /* Jadval */
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid var(--border-glass);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        th {
+            background: rgba(0, 229, 255, 0.08);
+            color: var(--primary);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-glass);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            background: rgba(4, 13, 18, 0.9);
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid, .sim-grid {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="ion-canvas"></canvas>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="logo-dot"></div>
+                IonPure<span>Eco</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#muammo">Ifloslanish Manbalari</a></li>
+                    <li><a href="#texnologiya">Ion Boshqaruvi</a></li>
+                    <li><a href="#simulyator">Lab Simulyator</a></li>
+                    <li><a href="#taqqoslash">Samaradorlik</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <div class="badge">⚡ Selektiv Ion Almashinuvi & Elektro-remediatsiya</div>
+                <h1>Tuproq va Suvni Ion Boshqaruvli Birikmalar Orqali Aniq Tozalash</h1>
+                <p>
+                    Og‘ir metallar, nitratlar va toksik anionlarni tabiiy foydali minerallarga zarar yetkazmasdan, molekulyar darajada tanlab ajratib oluvchi zamonaviy ekologik texnologiya.
+                </p>
+                <div class="btn-group">
+                    <a href="#simulyator" class="btn btn-primary">Laboratoriya Simulyatorini Ochish</a>
+                    <a href="#texnologiya" class="btn btn-outline">Ilmiy Mexanizmni O‘rganish</a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <h3 style="margin-bottom: 1.2rem; color: var(--primary);">Maqsadli Ionlarni Selektiv Tutish</h3>
+                <div class="ion-diagram">
+                    <div class="ion-row">
+                        <div>
+                            <strong>Qo‘rg‘oshin va Kadmiy</strong>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Sanoat oqova suvlari va tuproq</div>
+                        </div>
+                        <span class="ion-tag">Pb²⁺ / Cd²⁺ → 99.4%</span>
+                    </div>
+                    <div class="ion-row" style="border-left-color: var(--secondary);">
+                        <div>
+                            <strong>Nitrat va Fosfatlar</strong>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Qishloq xo‘jaligi o‘g‘it qoldiqlari</div>
+                        </div>
+                        <span class="ion-tag green">NO₃⁻ / PO₄³⁻ → 97.8%</span>
+                    </div>
+                    <div class="ion-row" style="border-left-color: var(--accent-amber);">
+                        <div>
+                            <strong>Mishyak va Xrom (VI)</strong>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Konchilik va kimyo chiqindilari</div>
+                        </div>
+                        <span class="ion-tag amber">AsO₄³⁻ / Cr⁶⁺ → 98.9%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Muammolar -->
+    <section id="muammo">
+        <div class="section-header">
+            <h2>Tuproq va Suv Havzalarining Asosiy Ifloslantiruvchilari</h2>
+            <p>An’anaviy filtrlash usullari suv va tuproqdagi barcha tuzlarni birdek yo‘qotadi. Ion boshqaruvli tizim esa faqat zararli birikmalarni nishonga oladi.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">🏭</div>
+                <h3>Og‘ir Metall Kationlari</h3>
+                <p>Simob (Hg²⁺), qo‘rg‘oshin (Pb²⁺) va mis (Cu²⁺) ionlari tuproq unumdorligini pasaytiradi hamda oziq-ovqat zanjiri orqali inson organizmida to‘planadi.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌾</div>
+                <h3>Agrokimyoviy Anionlar</h3>
+                <p>Mineral o‘g‘itlar va pestitsidlardan sizib chiqadigan nitratlar (NO₃⁻) yer osti ichimlik suvlarini zaharlab, suv havzalarida evtrofikatsiyani keltirib chiqaradi.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🧪</div>
+                <h3>Sho‘rlanish va Radionuklidlar</h3>
+                <p>Tuproqning ikkilamchi sho‘rlanishi (Na⁺ va Cl⁻ ortishi) hamda texnogen hududlardagi stronsiy (Sr²⁺) ionlari ekotizim muvozanatini izdan chiqaradi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Texnologiya -->
+    <section id="texnologiya">
+        <div class="section-header">
+            <h2>Ion Boshqaruvli Aniq Tozalash Qanday Ishlaydi?</h2>
+            <p>To‘rt bosqichli selektiv ion almashinuvi va elektrokinetik boshqaruv jarayoni.</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="step-box">
+                <div class="step-num">01</div>
+                <h3>Ion Identifikatsiyasi</h3>
+                <p>Ion-selektiv sensorlar muhitdagi pH darajasi, elektr o‘tkazuvchanlik va aniq zararli ion konsentratsiyasini real vaqtda o‘lchaydi.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">02</div>
+                <h3>Xelatlovchi Matritsa</h3>
+                <p>Maxsus funksional guruhlarga ega polimer smolalar va modifikatsiyalangan seolitlar faqat ma’lum radius va zaryadli ionlarni bog‘laydi.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">03</div>
+                <h3>Elektro-migratsiya</h3>
+                <p>Tuproq qatlamiga berilgan past kuchlanishli elektr maydoni ta’sirida kationlar katodga, anionlar esa anodga tomon yo‘naltiriladi.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">04</div>
+                <h3>Regeneratsiya va Qayta Tiklash</h3>
+                <p>Tutilgan metall ionlari xavfsiz ajratib olinib sanoatga qaytariladi, tozalovchi sorbent esa 50+ sikl davomida qayta ishlatiladi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interaktiv Simulyator -->
+    <section id="simulyator">
+        <div class="section-header">
+            <h2>Interaktiv Ion Tozalash Laboratoriyasi</h2>
+            <p>Muhit turini, ifloslantiruvchi ionni va konsentratsiyani tanlab, tozalash samaradorligini hisoblang.</p>
+        </div>
+
+        <div class="simulator-box">
+            <div class="sim-grid">
+                <div>
+                    <div class="control-group">
+                        <label for="medium-select">1. Tozalanayotgan muhit turi:</label>
+                        <select id="medium-select" onchange="updateSimulation()">
+                            <option value="water">Sanoat va yer osti suvlari (Suyuq faza)</option>
+                            <option value="soil">Qishloq xo‘jaligi tuprog‘i (Elektrokinetik rejim)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="ion-select">2. Maqsadli zararli ion birikmasi:</label>
+                        <select id="ion-select" onchange="updateSimulation()">
+                            <option value="pb">Qo‘rg‘oshin kationi (Pb²⁺) — Xelatlovchi smola</option>
+                            <option value="no3">Nitrat anioni (NO₃⁻) — Anionit membrana</option>
+                            <option value="cr">Olti valentli xrom (Cr₂O₇²⁻) — Redoks-sorbent</option>
+                            <option value="cd">Kadmiy va Rux (Cd²⁺ / Zn²⁺) — Nano-seolit</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="conc-range">3. Boshlang‘ich ifloslanish darajasi: <span id="conc-val" style="color: var(--primary);">120 mg/L</span></label>
+                        <input type="range" id="conc-range" min="20" max="500" value="120" oninput="updateSimulation()">
+                    </div>
+                </div>
+
+                <div class="result-panel">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-weight: 600;">Tozalash Aniqligi (Selektivlik):</span>
+                        <span id="eff-percent" style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">99.1%</span>
+                    </div>
+                    <div class="meter-bar">
+                        <div class="meter-fill" id="eff-bar"></div>
+                    </div>
+
+                    <div class="stat-row">
+                        <span style="color: var(--text-muted);">Tanlangan Sorbent / Usul:</span>
+                        <strong id="sorbent-name">Iminodiatsetat xelat smolasi</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span style="color: var(--text-muted);">Qoldiq konsentratsiya:</span>
+                        <strong id="residual-val" style="color: var(--secondary);">1.08 mg/L (Xavfsiz)</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span style="color: var(--text-muted);">Foydali minerallar (Ca²⁺, Mg²⁺) saqlanishi:</span>
+                        <strong id="mineral-keep" style="color: var(--primary);">96.5% saqlanadi</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Taqqoslash Jadvali -->
+    <section id="taqqoslash">
+        <div class="section-header">
+            <h2>Usullarni Taqqoslash</h2>
+            <p>Nima uchun ion boshqaruvli aniq tozalash an’anaviy usullardan ustun?</p>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ko‘rsatkich</th>
+                        <th>Ion Boshqaruvli Aniq Tozalash</th>
+                        <th>Teskari Osmos (RO)</th>
+                        <th>Kimyoviy Cho‘ktirish</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Selektivlik (Tanlab olish)</strong></td>
+                        <td style="color: var(--secondary);">Yuqori (Faqat zararli ionlar)</td>
+                        <td>Past (Barcha tuzlarni o‘chiradi)</td>
+                        <td>O‘rtacha</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tuproqda qo‘llash imkoniyati</strong></td>
+                        <td style="color: var(--secondary);">Mavjud (In-situ elektrokinetika)</td>
+                        <td>Mavjud emas</td>
+                        <td>Tuproq strukturasini buzadi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ikkilamchi chiqindi miqdori</strong></td>
+                        <td style="color: var(--secondary);">Minimal (Qayta tiklanuvchi)</td>
+                        <td>30–40% konsentrat oqova</td>
+                        <td>Ko‘p miqdorda toksik shlam</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Energiya sarfi</strong></td>
+                        <td style="color: var(--secondary);">Past (0.4 – 1.2 kVt·soat/m³)</td>
+                        <td>Yuqori (Yuqori bosim talab etadi)</td>
+                        <td>O‘rtacha</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>IonPureEco</strong> — Tuproq va suv resurslarini ion boshqaruvli aniq tozalash bo‘yicha ilmiy-ta’limiy portal.</p>
+        <p style="font-size: 0.85rem; margin-top: 0.5rem;">© 2026 Ekologik Muhandislik va Molekulyar Tozalash Texnologiyalari</p>
+    </footer>
+
+    <script>
+        // Interaktiv Simulyator Logikasi
+        function updateSimulation() {
+            const medium = document.getElementById('medium-select').value;
+            const ion = document.getElementById('ion-select').value;
+            const conc = parseInt(document.getElementById('conc-range').value);
+
+            document.getElementById('conc-val').textContent = conc + (medium === 'water' ? ' mg/L' : ' mg/kg');
+
+            let baseEff = 99.0;
+            let sorbent = '';
+            let mineralKeep = '96.5%';
+
+            if (ion === 'pb') {
+                baseEff = medium === 'water' ? 99.4 : 96.2;
+                sorbent = medium === 'water' ? 'Iminodiatsetat xelat smolasi' : 'Elektrokinetik + EDTA-seolit';
+                mineralKeep = '97.2%';
+            } else if (ion === 'no3') {
+                baseEff = medium === 'water' ? 98.1 : 94.5;
+                sorbent = 'Nitrat-selektiv kuchli asosli anionit';
+                mineralKeep = '95.8%';
+            } else if (ion === 'cr') {
+                baseEff = medium === 'water' ? 98.9 : 95.1;
+                sorbent = 'Polianilin-modifikatsiyalangan sorbent';
+                mineralKeep = '96.0%';
+            } else if (ion === 'cd') {
+                baseEff = medium === 'water' ? 99.2 : 95.8;
+                sorbent = 'Tiol funksional guruhli nano-seolit';
+                mineralKeep = '96.9%';
+            }
+
+            // Konsentratsiya oshganda kichik tabiiy o'zgarish
+            const finalEff = Math.max(91.0, (baseEff - (conc / 500) * 1.4)).toFixed(1);
+            const residual = (conc * (1 - finalEff / 100)).toFixed(2);
+            const unit = medium === 'water' ? 'mg/L' : 'mg/kg';
+
+            document.getElementById('eff-percent').textContent = finalEff + '%';
+            document.getElementById('eff-bar').style.width = finalEff + '%';
+            document.getElementById('sorbent-name').textContent = sorbent;
+            document.getElementById('residual-val').textContent = `${residual} ${unit} (Me’yor darajasida)`;
+            document.getElementById('mineral-keep').textContent = mineralKeep + ' saqlanadi';
+        }
+
+        // Fon uchun ion zarralari animatsiyasi
+        const canvas = document.getElementById('ion-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class IonParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.radius = Math.random() * 2.5 + 1;
+                this.isPositive = Math.random() > 0.5;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.isPositive ? 'rgba(0, 229, 255, 0.45)' : 'rgba(16, 185, 129, 0.45)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) {
+            particles.push(new IonParticle());
+        }
+
+        function animateIons() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 229, 255, ${0.12 * (1 - dist / 130)})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateIons);
+        }
+        animateIons();
+        updateSimulation();
+    </script>
+</body>
+</html>
